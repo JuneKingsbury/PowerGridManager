@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Grid Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Power Grid Simulator — New England</h1>
+
+  <div id="toolbar">
+    <button id="btn-build" class="toggle-btn">Build</button>
+    <div class="separator"></div>
+    <button data-mode="pan" class="active">Pan</button>
+    <button data-mode="wire">Wire</button>
+    <button data-mode="cutWire">Cut Wire</button>
+    <button data-mode="demolish">Demolish</button>
+    <div class="separator"></div>
+    <div id="speed-controls">
+      <button data-speed="1" class="active">1x</button>
+      <button data-speed="2">2x</button>
+      <button data-speed="5">5x</button>
+      <button data-speed="0">Pause</button>
+    </div>
+    <div class="separator"></div>
+    <button id="btn-zoom-in">+</button>
+    <button id="btn-zoom-out">-</button>
+    <button id="btn-zoom-reset">Reset</button>
+    <div class="separator"></div>
+    <button id="btn-save">Save</button>
+    <button id="btn-load">Load</button>
+    <div class="separator"></div>
+    <button id="btn-market" class="toggle-btn">Market</button>
+    <button id="btn-weather" class="toggle-btn">Weather</button>
+    <button id="btn-research" class="toggle-btn">Research</button>
+  </div>
+
+  <div id="detail-panel" class="hidden"></div>
+
+  <div id="main-area">
+    <div id="build-panel" class="hidden">
+      <div class="build-category">
+        <div class="build-category-header">Generators</div>
+        <button data-build="COAL" class="build-item">Coal <span class="build-cost">$500</span></button>
+        <button data-build="GAS" class="build-item">Gas <span class="build-cost">$600</span></button>
+        <button data-build="SOLAR" class="build-item">Solar <span class="build-cost">$300</span></button>
+        <button data-build="WIND" class="build-item">Wind <span class="build-cost">$400</span></button>
+        <button data-build="HYDRO" class="build-item">Hydro <span class="build-cost">$800</span></button>
+      </div>
+      <div class="build-category">
+        <div class="build-category-header">Infrastructure</div>
+        <button data-build="POLE" class="build-item">Power Pole <span class="build-cost">$50</span></button>
+        <button data-build="SUB_UP" class="build-item">Step-Up <span class="build-cost">$200</span></button>
+        <button data-build="SUB_DOWN" class="build-item">Step-Down <span class="build-cost">$200</span></button>
+        <button data-build="DISTRIBUTOR" class="build-item">Distributor <span class="build-cost">$150</span></button>
+        <button data-build="BATTERY" class="build-item">Battery <span class="build-cost">$700</span></button>
+      </div>
+    </div>
+
+    <div id="canvas-container">
+      <canvas id="game-canvas"></canvas>
+      <div id="wire-tooltip" class="hidden"></div>
+    </div>
+
+    <div id="market-panel" class="hidden">
+      <h2>Energy Market</h2>
+      <div id="market-prices"></div>
+      <canvas id="market-chart" width="300" height="180"></canvas>
+      <div id="market-conditions"></div>
+      <h3>Event Log</h3>
+      <div id="event-log"></div>
+    </div>
+
+    <div id="weather-panel" class="hidden">
+      <h2>Weather Monitor</h2>
+      <h3>Solar Output</h3>
+      <canvas id="solar-chart" width="300" height="120"></canvas>
+      <h3>Wind Speed</h3>
+      <canvas id="wind-chart" width="300" height="120"></canvas>
+      <div id="weather-stats"></div>
+    </div>
+
+    <div id="research-panel" class="hidden">
+      <h2>Research Lab</h2>
+      <div id="research-tree"></div>
+      <h3>Achievements</h3>
+      <div id="achievements-list"></div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="stat">
+      <span class="stat-label">Money</span>
+      <span class="stat-value money" id="hud-money">$2,000</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Income/s</span>
+      <span class="stat-value income" id="hud-income">$0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Costs/s</span>
+      <span class="stat-value costs" id="hud-costs">$0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Net/s</span>
+      <span class="stat-value net" id="hud-net">$0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Time</span>
+      <span class="stat-value" id="hud-time">Day</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Solar</span>
+      <span class="stat-value" id="hud-solar">100%</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Wind</span>
+      <span class="stat-value" id="hud-wind">70%</span>
+    </div>
+  </div>
+
+  <div id="event-banner" class="hidden"></div>
+  <div id="info-panel">Click a building type in the Build panel, then click the map to place it.</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/research.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
