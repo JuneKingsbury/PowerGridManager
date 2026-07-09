@@ -11,8 +11,8 @@ const makeRectCells = (col, row, width, height) => {
 const makeCellList = (cells) => cells.map(([col, row]) => ({ col, row }));
 
 const CONFIG = {
-  GRID_COLS: 32,
-  GRID_ROWS: 32,
+  GRID_COLS: 64,
+  GRID_ROWS: 64,
   CELL_SIZE: 40,
   TICK_MS: 1000,
 
@@ -59,16 +59,37 @@ const CONFIG = {
   // like real regions while still working with the grid-based map.
   STATE_BORDERS: [
     {
-      id: 'STATE2',
-      label: 'State2',
-      researchId: 'STATE2_MANAGEMENT_LICENSE',
+      id: 'VERMONT',
+      label: 'Vermont',
+      researchId: 'VERMONT_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(0, 0, 11, 7),
-        ...makeRectCells(0, 7, 8, 4),
-        ...makeRectCells(0, 11, 10, 6),
-        ...makeRectCells(0, 17, 7, 9),
-        ...makeRectCells(8, 3, 4, 3),
-        ...makeRectCells(8, 10, 4, 4)
+        ...makeRectCells(0, 0, 10, 30)
+      ]
+    },
+    {
+      id: 'NEW_HAMPSHIRE',
+      label: 'New Hampshire',
+      researchId: 'NEW_HAMPSHIRE_MANAGEMENT_LICENSE',
+      cells: [
+        ...makeRectCells(10, 0, 11, 7),
+        ...makeRectCells(10, 7, 8, 4),
+        ...makeRectCells(10, 11, 10, 6),
+        ...makeRectCells(10, 17, 7, 9),
+        ...makeRectCells(18, 3, 4, 3),
+        ...makeRectCells(18, 10, 4, 4)
+      ]
+    },
+    {
+      id: 'STATE3',
+      label: 'State3',
+      researchId: 'STATE3_MANAGEMENT_LICENSE',
+      cells: [
+        ...makeRectCells(30, 0, 11, 7),
+        ...makeRectCells(30, 7, 8, 4),
+        ...makeRectCells(30, 11, 10, 6),
+        ...makeRectCells(30, 17, 7, 9),
+        ...makeRectCells(38, 3, 4, 3),
+        ...makeRectCells(38, 10, 4, 4)
       ]
     }
   ],
@@ -146,6 +167,13 @@ const CONFIG = {
 
   // Research tree: nodes unlock buildings and bonuses
   RESEARCH: {
+    VERMONT_MANAGEMENT_LICENSE: {
+      label: 'Vermont Management License',
+      desc: 'Unlock Vermont for new construction.',
+      cost: 0,
+      requires: [],
+      unlocks: []
+    },
     GAS_POWER: {
       label: 'Gas Turbines',
       desc: 'Unlock natural gas generators — fast-ramping but fuel-dependent.',
@@ -195,11 +223,18 @@ const CONFIG = {
       requires: ['HV_TRANSMISSION'],
       unlocks: ['DISTRIBUTOR']
     },
-    STATE2_MANAGEMENT_LICENSE: {
-      label: 'State2 Management License',
-      desc: 'Unlock the left-side State2 region for new construction.',
-      cost: 1200,
+    NEW_HAMPSHIRE_MANAGEMENT_LICENSE: {
+      label: 'New Hampshire Management License',
+      desc: 'Unlock New Hampshire for new construction.',
+      cost: 2000,
       requires: ['GRID_DISTRIBUTION'],
+      unlocks: []
+    },
+    MASSACHUSETTS_MANAGEMENT_LICENSE: {
+      label: 'Massachusetts Management License',
+      desc: 'Unlock Massachusetts for new construction.',
+      cost: 10000,
+      requires: ['NEW_HAMPSHIRE_MANAGEMENT_LICENSE'],
       unlocks: []
     },
     LOSS_REDUCTION: {
