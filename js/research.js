@@ -8,6 +8,12 @@ const Research = {
       document.getElementById('btn-research').classList.toggle('active', this.visible);
       if (this.visible) this.render();
     });
+    document.getElementById('btn-achievements').addEventListener('click', () => {
+      this.visible = !this.visible;
+      document.getElementById('achievements-panel').classList.toggle('hidden', !this.visible);
+      document.getElementById('btn-achievements').classList.toggle('active', this.visible);
+      if (this.visible) this.render();
+    });
   },
 
   update() {
