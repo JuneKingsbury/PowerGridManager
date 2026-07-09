@@ -169,8 +169,9 @@ const Renderer = {
       }
 
       if (conn.overloaded) {
-        const flash = Math.sin(Date.now() / 150) > 0;
-        ctx.strokeStyle = flash ? '#ff4444' : '#aa0000';
+        //const flash = Math.sin(Date.now() / 150) * STATE.speed > 0;
+        //ctx.strokeStyle = flash ? '#ff4444' : '#aa0000';
+        ctx.strokeStyle = '#aa0000';
         ctx.lineWidth = 4 / this.camera.zoom;
       } else if (conn.flow > 0) {
         // Gradient based on cumulative efficiency from the source generator
@@ -240,7 +241,7 @@ const Renderer = {
       const x2 = to.col * size + size / 2;
       const y2 = to.row * size + size / 2;
 
-      const numParticles = Math.min(Math.ceil(conn.flow / 20), 5);
+      const numParticles = Math.min(Math.ceil(conn.flow / 20) * STATE.speed, 5 * STATE.speed);
       for (let i = 0; i < numParticles; i++) {
         const t = ((now / 1000 + i / numParticles) % 1);
         const px = x1 + (x2 - x1) * t;
@@ -303,6 +304,7 @@ const Renderer = {
     const startY = cy - totalHeight / 2 + fontSize;
 
     ctx.font = `bold ${fontSize}px Courier New, monospace`;
+    const prevAlign = ctx.textAlign;
     ctx.textAlign = 'center';
 
     // Glow pass
@@ -320,7 +322,7 @@ const Renderer = {
       ctx.fillText(lines[i], cx, startY + i * lineHeight);
     }
 
-    ctx.textAlign = 'left';
+    ctx.textAlign = prevAlign;
   },
 
   drawTown(ctx, cx, cy, size, b) {
@@ -336,8 +338,8 @@ const Renderer = {
     this.drawAsciiArt(ctx, cx, cy, CONFIG.ASCII_ART.TOWN, color, satisfied);
 
     ctx.font = '7px Courier New, monospace';
-    ctx.fillStyle = satisfied ? '#33ff33' : '#1a8a1a';
-    ctx.fillText(`${b.delivered.toFixed(0)}/${effectiveDemand.toFixed(0)}MW`, cx, cy + size * 0.47);
+    ctx.fillStyle = satisfied ? '#33ff33' : '#2ecf2e';
+    ctx.fillText(`${b.delivered.toFixed(0)}/${effectiveDemand.toFixed(0)}MW`, cx, cy + size * 0.65);
     ctx.textAlign = 'left';
   },
 
@@ -356,9 +358,9 @@ const Renderer = {
     this.drawAsciiArt(ctx, cx, cy, art, color, false);
 
     ctx.font = '7px Courier New, monospace';
-    ctx.fillStyle = '#1a8a1a';
+    ctx.fillStyle = '#2ecf2e';
     const output = def ? (def.output * (b.outputMult || 1)).toFixed(0) : 0;
-    ctx.fillText(`${output}MW`, cx, cy + size * 0.47);
+    ctx.fillText(`${output}MW`, cx, cy + size * 0.65);
     ctx.textAlign = 'left';
   },
 
@@ -377,7 +379,7 @@ const Renderer = {
     ctx.fillStyle = '#ffaa00';
     const extra = b.extraVoltage || 0;
     const totalChange = b.kind === 'SUB_UP' ? 1 + extra : -(1 + extra);
-    ctx.fillText(`V${totalChange > 0 ? '+' : ''}${totalChange}`, cx, cy + size * 0.47);
+    ctx.fillText(`V${totalChange > 0 ? '+' : ''}${totalChange}`, cx, cy + size * 0.65);
     ctx.textAlign = 'left';
   },
 
@@ -400,7 +402,7 @@ const Renderer = {
 
     ctx.font = '7px Courier New, monospace';
     ctx.fillStyle = color;
-    ctx.fillText(`${stored.toFixed(0)}/${maxCap.toFixed(0)}`, cx, cy + size * 0.47);
+    ctx.fillText(`${stored.toFixed(0)}/${maxCap.toFixed(0)}`, cx, cy + size * 0.65);
     ctx.textAlign = 'left';
   },
 
@@ -417,8 +419,8 @@ const Renderer = {
     const inCount = b._inCount || 0;
     const outCount = b._outCount || 0;
     ctx.font = '7px Courier New, monospace';
-    ctx.fillStyle = b.throughput > 0 ? '#ffaa00' : '#1a4a1a';
-    ctx.fillText(b.throughput > 0 ? `${inCount}in ${outCount}out ${b.throughput.toFixed(0)}MW` : 'idle', cx, cy + size * 0.47);
+    ctx.fillStyle = b.throughput > 0 ? '#ffaa00' : '#2ecf2e';
+    ctx.fillText(b.throughput > 0 ? `${inCount}in ${outCount}out ${b.throughput.toFixed(0)}MW` : 'idle', cx, cy + size * 0.65);
     ctx.textAlign = 'left';
   },
 
