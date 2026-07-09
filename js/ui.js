@@ -135,7 +135,7 @@ const UI = {
     });
 
     canvas.addEventListener('mouseup', (e) => {
-      if (!dragMoved && e.button === 0 && STATE.mode !== 'pan') {
+      if (!dragMoved && e.button === 0) { //&& STATE.mode !== 'pan') {
         this.handleCanvasClick(e);
       }
       isPanning = false;
@@ -263,11 +263,19 @@ const UI = {
 
     this.hideWireTooltip();
 
+    const building = STATE.buildings.find(b => b.col === col && b.row === row);
+    if (building) {
+      this.selectBuilding(building);
+    }
+    else {
+      this.deselectBuilding();
+    }
+
     if (STATE.mode === 'build') {
-      const building = STATE.buildings.find(b => b.col === col && b.row === row);
-      if (building) {
-        this.selectBuilding(building);
-      } else {
+      //const building = STATE.buildings.find(b => b.col === col && b.row === row);
+      //if (building) {
+      //  this.selectBuilding(building);
+      //} else {
         const wire = this.findWireNearScreen(sx, sy);
         if (wire) {
           this.showWireTooltip(wire, e);
@@ -275,7 +283,7 @@ const UI = {
           this.deselectBuilding();
           this.handleBuild(col, row);
         }
-      }
+      //}
     } else if (STATE.mode === 'wire') {
       this.handleWire(col, row);
     } else if (STATE.mode === 'cutWire') {
