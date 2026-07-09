@@ -124,6 +124,9 @@ const Renderer = {
     if (!borders.length) return;
 
     ctx.save();
+    colorIterator = 0;
+    fillColors = ['rgba(71, 255, 114, 0.16)', 'rgba(255, 179, 71, 0.16)', 'rgba(102, 160, 254, 0.16)', 'rgba(255, 71, 221, 0.16)', 'rgba(151, 71, 255, 0.16)'];
+    borderColors = ['rgba(116, 248, 147, 0.16)', 'rgba(247, 193, 118, 0.16)', 'rgba(136, 177, 244, 0.16)', 'rgba(246, 126, 224, 0.16)', 'rgba(178, 126, 246, 0.16)'];
     for (const border of borders) {
       if (STATE.research[border.researchId]) continue;
 
@@ -131,15 +134,16 @@ const Renderer = {
       for (const cell of cells) {
         const x = cell.col * size;
         const y = cell.row * size;
-        ctx.fillStyle = 'rgba(255, 179, 71, 0.16)';
+        ctx.fillStyle = fillColors[colorIterator % fillColors.length];
         ctx.fillRect(x, y, size, size);
-        ctx.strokeStyle = 'rgba(255, 179, 71, 0.24)';
+        ctx.strokeStyle = borderColors[colorIterator % borderColors.length];
         ctx.lineWidth = 0.7 / this.camera.zoom;
         ctx.beginPath();
         ctx.moveTo(x + 2, y + size - 2);
         ctx.lineTo(x + size - 2, y + 2);
         ctx.stroke();
       }
+      colorIterator++;
     }
     ctx.restore();
   },
@@ -159,7 +163,7 @@ const Renderer = {
       const labelX = Math.min(...cells.map(cell => cell.col)) * size + 6;
       const labelY = Math.min(...cells.map(cell => cell.row)) * size + 16;
 
-      ctx.strokeStyle = unlocked ? '#66ff66' : '#ffb347';
+      ctx.strokeStyle = unlocked ? '#66ff66' : '#ff4747';
       ctx.lineWidth = 1.2 / this.camera.zoom;
       ctx.setLineDash(unlocked ? [] : [6, 4]);
       ctx.lineCap = 'round';

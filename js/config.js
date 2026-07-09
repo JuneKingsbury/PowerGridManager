@@ -63,7 +63,9 @@ const CONFIG = {
       label: 'Vermont',
       researchId: 'VERMONT_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(0, 0, 10, 30)
+        ...makeRectCells(0, 0, 10, 30),
+        ...makeRectCells(10, 0, 5, 10),
+        ...makeRectCells(10, 10, 3, 5)
       ]
     },
     {
@@ -71,25 +73,15 @@ const CONFIG = {
       label: 'New Hampshire',
       researchId: 'NEW_HAMPSHIRE_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(10, 0, 11, 7),
-        ...makeRectCells(10, 7, 8, 4),
-        ...makeRectCells(10, 11, 10, 6),
-        ...makeRectCells(10, 17, 7, 9),
-        ...makeRectCells(18, 3, 4, 3),
-        ...makeRectCells(18, 10, 4, 4)
+        ...makeRectCells(20, 0, 5, 5)
       ]
     },
     {
-      id: 'STATE3',
-      label: 'State3',
-      researchId: 'STATE3_MANAGEMENT_LICENSE',
+      id: 'MASSACHUSETTS',
+      label: 'Massachusetts',
+      researchId: 'MASSACHUSETTS_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(30, 0, 11, 7),
-        ...makeRectCells(30, 7, 8, 4),
-        ...makeRectCells(30, 11, 10, 6),
-        ...makeRectCells(30, 17, 7, 9),
-        ...makeRectCells(38, 3, 4, 3),
-        ...makeRectCells(38, 10, 4, 4)
+        ...makeRectCells(20, 20, 5, 5)
       ]
     }
   ],
