@@ -65,6 +65,8 @@ const Renderer = {
     ctx.scale(this.camera.zoom, this.camera.zoom);
 
     this.drawGrid(ctx, GRID_COLS, GRID_ROWS, CELL_SIZE);
+    this.drawLockedStateCells(ctx, CELL_SIZE);
+    this.drawStateBorders(ctx, CELL_SIZE);
     this.drawExclusionZones(ctx, CELL_SIZE);
     this.drawConnections(ctx, CELL_SIZE);
     this.drawParticles(ctx, CELL_SIZE);
@@ -99,6 +101,106 @@ const Renderer = {
       ctx.lineTo(cols * size, y * size);
       ctx.stroke();
     }
+  },
+
+  getStateBorderCells(border) {
+    if (Array.isArray(border.cells) && border.cells.length) {
+      return border.cells;
+    }
+    if (border.col != null) {
+      const cells = [];
+      for (let row = 0; row < CONFIG.GRID_ROWS; row++) {
+        for (let col = 0; col < border.col; col++) {
+          cells.push({ col, row });
+        }
+      }
+      return cells;
+    }
+    return [];
+  },
+
+  drawLockedStateCells(ctx, size) {
+    const borders = CONFIG.STATE_BORDERS || [];
+    if (!borders.length) return;
+
+    ctx.save();
+    for (const border of borders) {
+      if (STATE.research[border.researchId]) continue;
+
+      const cells = this.getStateBorderCells(border);
+      for (const cell of cells) {
+        const x = cell.col * size;
+        const y = cell.row * size;
+        ctx.fillStyle = 'rgba(255, 179, 71, 0.16)';
+        ctx.fillRect(x, y, size, size);
+        ctx.strokeStyle = 'rgba(255, 179, 71, 0.24)';
+        ctx.lineWidth = 0.7 / this.camera.zoom;
+        ctx.beginPath();
+        ctx.moveTo(x + 2, y + size - 2);
+        ctx.lineTo(x + size - 2, y + 2);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  },
+
+  drawStateBorders(ctx, size) {
+    const borders = CONFIG.STATE_BORDERS || [];
+    if (!borders.length) return;
+
+    ctx.save();
+    for (const border of borders) {
+      const unlocked = !!STATE.research[border.researchId];
+      const cells = this.getStateBorderCells(border);
+      if (!cells.length) continue;
+
+      const cellSet = new Set(cells.map(cell => `${cell.col},${cell.row}`));
+      const isCellInRegion = (col, row) => cellSet.has(`${col},${row}`);
+      const labelX = Math.min(...cells.map(cell => cell.col)) * size + 6;
+      const labelY = Math.min(...cells.map(cell => cell.row)) * size + 16;
+
+      ctx.strokeStyle = unlocked ? '#66ff66' : '#ffb347';
+      ctx.lineWidth = 1.2 / this.camera.zoom;
+      ctx.setLineDash(unlocked ? [] : [6, 4]);
+      ctx.lineCap = 'round';
+
+      for (const cell of cells) {
+        const x = cell.col * size;
+        const y = cell.row * size;
+
+        if (!isCellInRegion(cell.col, cell.row - 1)) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + size, y);
+          ctx.stroke();
+        }
+        if (!isCellInRegion(cell.col + 1, cell.row)) {
+          ctx.beginPath();
+          ctx.moveTo(x + size, y);
+          ctx.lineTo(x + size, y + size);
+          ctx.stroke();
+        }
+        if (!isCellInRegion(cell.col, cell.row + 1)) {
+          ctx.beginPath();
+          ctx.moveTo(x + size, y + size);
+          ctx.lineTo(x, y + size);
+          ctx.stroke();
+        }
+        if (!isCellInRegion(cell.col - 1, cell.row)) {
+          ctx.beginPath();
+          ctx.moveTo(x, y + size);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = unlocked ? '#88ff88' : '#ffd27a';
+      ctx.font = `${Math.max(10, 12 / this.camera.zoom)}px Courier New, monospace`;
+      ctx.textAlign = 'left';
+      ctx.fillText(border.label, labelX, labelY);
+    }
+    ctx.restore();
   },
 
   drawExclusionZones(ctx, size) {

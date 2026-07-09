@@ -417,6 +417,40 @@ const UI = {
       : CONFIG.TOWN_EXCLUSION_RADIUS;
   },
 
+  getStateBorderCells(border) {
+    if (Array.isArray(border.cells) && border.cells.length) {
+      return border.cells;
+    }
+    if (border.col != null) {
+      const cells = [];
+      for (let row = 0; row < CONFIG.GRID_ROWS; row++) {
+        for (let c = 0; c < border.col; c++) {
+          cells.push({ col: c, row });
+        }
+      }
+      return cells;
+    }
+    return [];
+  },
+
+  getStateBorderForCell(col, row) {
+    return (CONFIG.STATE_BORDERS || []).find(border => {
+      const cells = this.getStateBorderCells(border);
+      if (cells.length) {
+        return cells.some(cell => cell.col === col && cell.row === row);
+      }
+      return col < border.col;
+    });
+  },
+
+  getStateRestrictionMessage(col, row) {
+    const stateBorder = this.getStateBorderForCell(col, row);
+    if (!stateBorder || STATE.research[stateBorder.researchId]) return null;
+
+    const researchLabel = CONFIG.RESEARCH[stateBorder.researchId]?.label || stateBorder.label;
+    return `${stateBorder.label} is locked. Research "${researchLabel}" first.`;
+  },
+
   handleBuild(col, row) {
     const kind = STATE.selectedBuildType;
     const def = CONFIG.BUILDINGS[kind];
@@ -424,6 +458,12 @@ const UI = {
 
     if (def.locked) {
       this.setInfo(`${def.label} is locked! Research it first.`);
+      return;
+    }
+
+    const restrictionMessage = this.getStateRestrictionMessage(col, row);
+    if (restrictionMessage) {
+      this.setInfo(restrictionMessage);
       return;
     }
 
@@ -498,6 +538,14 @@ const UI = {
       return;
     }
 
+    const restrictedMessage = building.type === 'town'
+      ? this.getStateRestrictionMessage(building.col, building.row)
+      : null;
+    if (restrictedMessage) {
+      this.setInfo(`Cannot wire to ${building.name || building.kind}: ${restrictedMessage}`);
+      return;
+    }
+
     if (STATE.wireStart === null) {
       if (building.type === 'distributor') {
         STATE.wireStart = building.id;
@@ -532,6 +580,17 @@ const UI = {
       }
 
       const from = getBuildingById(STATE.wireStart);
+      const fromRestrictedMessage = from?.type === 'town'
+        ? this.getStateRestrictionMessage(from.col, from.row)
+        : null;
+      if (fromRestrictedMessage) {
+        this.setInfo(`Cannot wire from ${from.name || from.kind}: ${fromRestrictedMessage}`);
+        STATE.wireStart = null;
+        STATE.wireStartPort = null;
+        this.hidePortPrompt();
+        return;
+      }
+
       const dist = manhattanDist(from, building);
       const wireCost = dist * CONFIG.WIRE_COST_PER_CELL;
 

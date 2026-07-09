@@ -1,3 +1,15 @@
+const makeRectCells = (col, row, width, height) => {
+  const cells = [];
+  for (let r = row; r < row + height; r++) {
+    for (let c = col; c < col + width; c++) {
+      cells.push({ col: c, row: r });
+    }
+  }
+  return cells;
+};
+
+const makeCellList = (cells) => cells.map(([col, row]) => ({ col, row }));
+
 const CONFIG = {
   GRID_COLS: 32,
   GRID_ROWS: 32,
@@ -41,6 +53,24 @@ const CONFIG = {
     { name: 'Burlington',  col: 6,  row: 3,  demand: 25 },
     { name: 'Concord',     col: 14, row: 6,  demand: 20 },
     { name: 'Springfield', col: 10, row: 11, demand: 35 }
+  ],
+
+  // State borders can be defined as a set of cells so they can be shaped roughly
+  // like real regions while still working with the grid-based map.
+  STATE_BORDERS: [
+    {
+      id: 'STATE2',
+      label: 'State2',
+      researchId: 'STATE2_MANAGEMENT_LICENSE',
+      cells: [
+        ...makeRectCells(0, 0, 11, 7),
+        ...makeRectCells(0, 7, 8, 4),
+        ...makeRectCells(0, 11, 10, 6),
+        ...makeRectCells(0, 17, 7, 9),
+        ...makeRectCells(8, 3, 4, 3),
+        ...makeRectCells(8, 10, 4, 4)
+      ]
+    }
   ],
 
   STARTING_MONEY: 2000,
@@ -164,6 +194,13 @@ const CONFIG = {
       cost: 400,
       requires: ['HV_TRANSMISSION'],
       unlocks: ['DISTRIBUTOR']
+    },
+    STATE2_MANAGEMENT_LICENSE: {
+      label: 'State2 Management License',
+      desc: 'Unlock the left-side State2 region for new construction.',
+      cost: 1200,
+      requires: ['GRID_DISTRIBUTION'],
+      unlocks: []
     },
     LOSS_REDUCTION: {
       label: 'Superconductors',
