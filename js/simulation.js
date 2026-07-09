@@ -32,6 +32,7 @@ function simulatePowerFlow() {
     c.overloaded = false;
     c.startEff = 1;
     c.endEff = 1;
+    c.flowDirection = 0;
   }
 
   const adj = buildAdjacency();
@@ -435,6 +436,7 @@ function sendAlongParallelEdges(edges, energyPerWire, voltage, fromBuilding, vis
       conn.voltage = voltage;
       conn.startEff = startEfficiency;
       conn.endEff = endEfficiency;
+      conn.flowDirection = fromBuilding.id === conn.fromId && neighborId === conn.toId ? 1 : fromBuilding.id === conn.toId && neighborId === conn.fromId ? -1 : conn.flowDirection;
     }
   }
 
@@ -463,6 +465,7 @@ function sendAlongEdges(edges, energyPer, voltage, fromBuilding, visited, queue,
       conn.voltage = voltage;
       conn.startEff = startEfficiency;
       conn.endEff = endEfficiency;
+      conn.flowDirection = fromBuilding.id === conn.fromId && neighborId === conn.toId ? 1 : fromBuilding.id === conn.toId && neighborId === conn.fromId ? -1 : conn.flowDirection;
     }
 
     queue.push({ buildingId: neighborId, energy: received, voltage, efficiency: endEfficiency });

@@ -241,11 +241,17 @@ const Renderer = {
       const x2 = to.col * size + size / 2;
       const y2 = to.row * size + size / 2;
 
-      const numParticles = Math.min(Math.ceil(conn.flow / 20) * STATE.speed, 5 * STATE.speed);
+      const dir = conn.flowDirection || 1;
+      const startX = dir < 0 ? x2 : x1;
+      const startY = dir < 0 ? y2 : y1;
+      const endX = dir < 0 ? x1 : x2;
+      const endY = dir < 0 ? y1 : y2;
+
+      const numParticles = Math.min(Math.ceil(conn.flow / 20), 5);
       for (let i = 0; i < numParticles; i++) {
         const t = ((now / 1000 + i / numParticles) % 1);
-        const px = x1 + (x2 - x1) * t;
-        const py = y1 + (y2 - y1) * t;
+        const px = startX + (endX - startX) * t;
+        const py = startY + (endY - startY) * t;
 
         ctx.beginPath();
         ctx.arc(px, py, 3 / this.camera.zoom, 0, Math.PI * 2);
