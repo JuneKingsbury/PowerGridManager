@@ -589,6 +589,37 @@ canvas {
   margin-top: 8px;
 }
 
+/* Achievements Panel */
+#achievements-panel {
+  width: 320px;
+  padding: 12px;
+  background: #0d260d;
+  border: 1px solid #1a4a1a;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #33ff33;
+  overflow-y: auto;
+}
+
+#achievements-panel.hidden {
+  display: none;
+}
+
+#achievements-panel h2 {
+  font-size: 1rem;
+  color: #66ff66;
+  margin-bottom: 8px;
+  text-shadow: 0 0 4px #33ff3344;
+}
+
+#achievements-panel h3 {
+  font-size: 0.85rem;
+  color: #33ff33;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
 /* Research Panel */
 #research-panel {
   width: 320px;
