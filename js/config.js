@@ -1,6 +1,6 @@
 const CONFIG = {
-  GRID_COLS: 20,
-  GRID_ROWS: 16,
+  GRID_COLS: 32,
+  GRID_ROWS: 32,
   CELL_SIZE: 40,
   TICK_MS: 1000,
 
