@@ -14,6 +14,7 @@ const Research = {
       document.getElementById('btn-achievements').classList.toggle('active', this.visible);
       if (this.visible) this.render();
     });
+    this.purchase('VERMONT_MANAGEMENT_LICENSE');
   },
 
   update() {

@@ -46,13 +46,12 @@ const CONFIG = {
   },
 
   TOWNS: [
-    { name: 'Boston',      col: 15, row: 10, demand: 80 },
-    { name: 'Hartford',    col: 11, row: 12, demand: 50 },
-    { name: 'Providence',  col: 16, row: 11, demand: 40 },
-    { name: 'Portland',    col: 17, row: 4,  demand: 30 },
-    { name: 'Burlington',  col: 6,  row: 3,  demand: 25 },
-    { name: 'Concord',     col: 14, row: 6,  demand: 20 },
-    { name: 'Springfield', col: 10, row: 11, demand: 35 }
+    { name: 'Burlington',  col: 1,  row: 2,  demand: 30 },
+    { name: 'Rutland',  col: 2,  row: 8,  demand: 25 },
+    { name: 'Brattleboro',  col: 4,  row: 13,  demand: 20 },
+    { name: 'St. Johnsbury',  col: 7,  row: 3,  demand: 20 },
+    { name: 'Middlebury',  col: 1,  row: 5,  demand: 15 },
+    { name: 'Newport',  col: 6,  row: 1,  demand: 15 }
   ],
 
   // State borders can be defined as a set of cells so they can be shaped roughly
@@ -63,9 +62,11 @@ const CONFIG = {
       label: 'Vermont',
       researchId: 'VERMONT_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(0, 0, 10, 30),
-        ...makeRectCells(10, 0, 5, 10),
-        ...makeRectCells(10, 10, 3, 5)
+        ...makeRectCells(0, 0, 5, 15),
+        ...makeRectCells(5, 0, 3, 5),
+        ...makeRectCells(8, 0, 1, 4),
+        ...makeRectCells(5, 5, 2, 2),
+        ...makeRectCells(5, 7, 1, 3)
       ]
     },
     {
@@ -159,13 +160,6 @@ const CONFIG = {
 
   // Research tree: nodes unlock buildings and bonuses
   RESEARCH: {
-    VERMONT_MANAGEMENT_LICENSE: {
-      label: 'Vermont Management License',
-      desc: 'Unlock Vermont for new construction.',
-      cost: 0,
-      requires: [],
-      unlocks: []
-    },
     GAS_POWER: {
       label: 'Gas Turbines',
       desc: 'Unlock natural gas generators — fast-ramping but fuel-dependent.',
@@ -214,6 +208,13 @@ const CONFIG = {
       cost: 400,
       requires: ['HV_TRANSMISSION'],
       unlocks: ['DISTRIBUTOR']
+    },
+    VERMONT_MANAGEMENT_LICENSE: {
+      label: 'Vermont Management License',
+      desc: 'Unlock Vermont for new construction.',
+      cost: 0,
+      requires: [],
+      unlocks: []
     },
     NEW_HAMPSHIRE_MANAGEMENT_LICENSE: {
       label: 'New Hampshire Management License',
