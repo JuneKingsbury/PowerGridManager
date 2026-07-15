@@ -42,7 +42,8 @@ const CONFIG = {
     SUB_DOWN: { type: 'substation', cost: 200, opCost: 5, voltageChange: -1, label: 'Step-Down Sub', color: '#8e44ad', locked: true },
     DISTRIBUTOR: { type: 'distributor', cost: 150, opCost: 2, label: 'Distributor', color: '#16a085', locked: true },
     BATTERY:  { type: 'battery', cost: 700, opCost: 1, capacity: 200, chargeRate: 40, dischargeRate: 40, label: 'Battery Storage', color: '#f39c12', locked: true },
-    POLE:     { type: 'pole', cost: 50, opCost: 0, label: 'Power Pole', color: '#888888', locked: false }
+    POLE:     { type: 'pole', cost: 50, opCost: 0, label: 'Power Pole', color: '#888888', locked: false },
+    LIMITER:  { type: 'limiter', cost: 100, opCost: 0, label: 'Power Limiter', color: '#efd06c', locked: true }
   },
 
   TOWNS: [
@@ -62,11 +63,12 @@ const CONFIG = {
       label: 'Vermont',
       researchId: 'VERMONT_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(0, 0, 5, 15),
-        ...makeRectCells(5, 0, 3, 5),
-        ...makeRectCells(8, 0, 1, 4),
-        ...makeRectCells(5, 5, 2, 2),
-        ...makeRectCells(5, 7, 1, 3)
+        ...makeRectCells(1, 1, 5, 15),
+        ...makeRectCells(6, 1, 3, 5),
+        ...makeRectCells(9, 1, 1, 4),
+        ...makeRectCells(6, 6, 2, 2),
+        ...makeRectCells(6, 8, 1, 3),
+        ...makeRectCells(0, 1, 1, 9)
       ]
     },
     {
@@ -74,7 +76,13 @@ const CONFIG = {
       label: 'New Hampshire',
       researchId: 'NEW_HAMPSHIRE_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(20, 0, 5, 5)
+        ...makeRectCells(10, 1, 3, 4),
+        ...makeRectCells(9, 5, 4, 1),
+        ...makeRectCells(8, 6, 5, 2),
+        ...makeRectCells(7, 8, 6, 3),
+        ...makeRectCells(6, 11, 7, 5),
+        ...makeRectCells(13, 12, 1, 4),
+        ...makeRectCells(14, 13, 1, 2)
       ]
     },
     {
@@ -82,7 +90,17 @@ const CONFIG = {
       label: 'Massachusetts',
       researchId: 'MASSACHUSETTS_MANAGEMENT_LICENSE',
       cells: [
-        ...makeRectCells(20, 20, 5, 5)
+        ...makeRectCells(1, 16, 12, 7),
+        ...makeRectCells(0, 19, 1, 4),
+        ...makeRectCells(13, 16, 1, 3),
+        ...makeRectCells(14, 15, 1, 3),
+        ...makeRectCells(15, 16, 1, 1),
+        ...makeRectCells(13, 21, 2, 4),
+        ...makeRectCells(15, 22, 1, 2),
+        ...makeRectCells(16, 23, 1, 2),
+        ...makeRectCells(17, 23, 2, 1),
+        ...makeRectCells(18, 21, 1, 2),
+        ...makeRectCells(17, 20, 1, 1)
       ]
     }
   ],
@@ -187,6 +205,13 @@ const CONFIG = {
       cost: 1500,
       requires: ['WIND_POWER'],
       unlocks: ['HYDRO']
+    },
+    FLOW_LIMITING: {
+      label: 'Flow Limiting',
+      desc: 'Unlock power limiters to prevent overloading of transmission lines.',
+      cost: 300,
+      requires: [],
+      unlocks: ['LIMITER']
     },
     BATTERY_TECH: {
       label: 'Energy Storage',
@@ -330,6 +355,12 @@ const CONFIG = {
       '  |  ',
       '  |  '
     ],
+    LIMITER: [
+      ' [LMT] ',
+      ' |   | ',
+      ' |~~~| ',
+      ' [___] '
+    ],
     TOWN: [
       '  /\\  ',
       ' /  \\ ',
@@ -351,6 +382,7 @@ const CONFIG = {
     DISTRIBUTOR: '#ffdd44',
     BATTERY: '#55eeff',
     POLE: '#aaaaaa',
+    LIMITER: '#efd06c',
     TOWN: '#55ff55'
   },
 

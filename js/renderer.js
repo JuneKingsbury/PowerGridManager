@@ -376,6 +376,8 @@ const Renderer = {
         this.drawGenerator(ctx, x, y, size, b);
       } else if (b.type === 'substation') {
         this.drawSubstation(ctx, cx, cy, size, b);
+      } else if (b.type === 'limiter') {
+        this.drawLimiter(ctx, cx, cy, size, b);
       } else if (b.type === 'distributor') {
         this.drawDistributor(ctx, cx, cy, size, b);
       } else if (b.type === 'battery') {
@@ -486,6 +488,23 @@ const Renderer = {
     const extra = b.extraVoltage || 0;
     const totalChange = b.kind === 'SUB_UP' ? 1 + extra : -(1 + extra);
     ctx.fillText(`V${totalChange > 0 ? '+' : ''}${totalChange}`, cx, cy + size * 0.65);
+    ctx.textAlign = 'left';
+  },
+
+  drawLimiter(ctx, cx, cy, size, b) {
+    const art = CONFIG.ASCII_ART.LIMITER;
+    const color = CONFIG.ASCII_COLORS.LIMITER || '#efd06c';
+
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 7px Courier New, monospace';
+    ctx.fillStyle = color;
+    ctx.fillText('Limiter', cx, cy - size * 0.44);
+
+    this.drawAsciiArt(ctx, cx, cy, art, color, false);
+
+    ctx.font = '7px Courier New, monospace';
+    ctx.fillStyle = '#ffaa00';
+    ctx.fillText(`Limit: ${b.limit || 0}MW`, cx, cy + size * 0.65);
     ctx.textAlign = 'left';
   },
 

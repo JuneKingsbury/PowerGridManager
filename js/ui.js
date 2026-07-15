@@ -1,3 +1,5 @@
+const SAVE_KEY = 'powergrid-save';
+
 const UI = {
   init() {
     this.bindToolbar();
@@ -347,6 +349,78 @@ const UI = {
         lastEventCheck: STATE.lastEventCheck
       };
       const json = JSON.stringify(saveData, null, 2);
+      localStorage.setItem(SAVE_KEY, json);
+      this.setInfo('Game saved to file.');
+    });
+
+    document.getElementById('btn-load').addEventListener('click', () => {
+      const json = localStorage.getItem(SAVE_KEY);
+      if (!json) return false;
+      try {
+        const saveData = JSON.parse(json);
+        STATE.money = saveData.money;
+        STATE.tick = saveData.tick;
+        STATE.nextId = saveData.nextId;
+        STATE.buildings = saveData.buildings;
+        STATE.connections = saveData.connections;
+        if (saveData.fuelPrices) STATE.fuelPrices = saveData.fuelPrices;
+        if (saveData.fuelHistory) STATE.fuelHistory = saveData.fuelHistory;
+        if (saveData.windFactor != null) STATE.windFactor = saveData.windFactor;
+        if (saveData.timeOfDay != null) STATE.timeOfDay = saveData.timeOfDay;
+        if (saveData.solarOutput != null) STATE.solarOutput = saveData.solarOutput;
+        if (saveData.isDaytime != null) STATE.isDaytime = saveData.isDaytime;
+        if (saveData.solarHistory) STATE.solarHistory = saveData.solarHistory;
+        if (saveData.windHistory) STATE.windHistory = saveData.windHistory;
+        if (saveData.research) {
+          STATE.research = saveData.research;
+          // Re-apply unlocks from saved research
+          for (const [id, node] of Object.entries(CONFIG.RESEARCH)) {
+            if (STATE.research[id]) {
+              for (const key of node.unlocks) {
+                CONFIG.BUILDINGS[key].locked = false;
+              }
+            }
+          }
+        }
+        if (saveData.achievements) STATE.achievements = saveData.achievements;
+        if (saveData.eventLog) STATE.eventLog = saveData.eventLog;
+        if (saveData.activeEvent) STATE.activeEvent = saveData.activeEvent;
+        if (saveData.lastEventCheck != null) STATE.lastEventCheck = saveData.lastEventCheck;
+        rebuildIndexes();
+        this.updateToolbarLocks();
+        STATE.selectedBuilding = null;
+        this.deselectBuilding();
+        this.setInfo('Game loaded successfully.');
+      } catch (err) {
+        this.setInfo('Failed to load save file: ' + err.message);
+      }
+      input.click();
+    });
+  },
+
+  bindExportImport() {
+    document.getElementById('btn-save-export').addEventListener('click', () => {
+      const saveData = {
+        money: STATE.money,
+        tick: STATE.tick,
+        nextId: STATE.nextId,
+        buildings: STATE.buildings,
+        connections: STATE.connections,
+        fuelPrices: STATE.fuelPrices,
+        fuelHistory: STATE.fuelHistory,
+        windFactor: STATE.windFactor,
+        timeOfDay: STATE.timeOfDay,
+        solarOutput: STATE.solarOutput,
+        isDaytime: STATE.isDaytime,
+        solarHistory: STATE.solarHistory,
+        windHistory: STATE.windHistory,
+        research: STATE.research,
+        achievements: STATE.achievements,
+        eventLog: STATE.eventLog,
+        activeEvent: STATE.activeEvent,
+        lastEventCheck: STATE.lastEventCheck
+      };
+      const json = JSON.stringify(saveData, null, 2);
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -357,7 +431,7 @@ const UI = {
       this.setInfo('Game saved to file.');
     });
 
-    document.getElementById('btn-load').addEventListener('click', () => {
+    document.getElementById('btn-save-import').addEventListener('click', () => {
       const input = document.createElement('input');
       input.type = 'file';
       input.accept = '.json';
