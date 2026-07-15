@@ -160,8 +160,6 @@ const Renderer = {
 
       const cellSet = new Set(cells.map(cell => `${cell.col},${cell.row}`));
       const isCellInRegion = (col, row) => cellSet.has(`${col},${row}`);
-      const labelX = Math.min(...cells.map(cell => cell.col)) * size + 6;
-      const labelY = Math.min(...cells.map(cell => cell.row)) * size + 16;
 
       ctx.strokeStyle = unlocked ? '#66ff66' : '#ff4747';
       ctx.lineWidth = 1.2 / this.camera.zoom;
@@ -201,8 +199,8 @@ const Renderer = {
       ctx.setLineDash([]);
       ctx.fillStyle = unlocked ? '#88ff88' : '#ffd27a';
       ctx.font = `${Math.max(10, 12 / this.camera.zoom)}px Courier New, monospace`;
-      ctx.textAlign = 'left';
-      ctx.fillText(border.label, labelX, labelY);
+      // ctx.textAlign = 'left';
+      ctx.fillText(border.label, border.labelX * size, border.labelY * size);
     }
     ctx.restore();
   },

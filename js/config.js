@@ -61,6 +61,8 @@ const CONFIG = {
     {
       id: 'VERMONT',
       label: 'Vermont',
+      labelX: 0.25,
+      labelY: 1.5,
       researchId: 'VERMONT_MANAGEMENT_LICENSE',
       cells: [
         ...makeRectCells(1, 1, 5, 15),
@@ -74,6 +76,8 @@ const CONFIG = {
     {
       id: 'NEW_HAMPSHIRE',
       label: 'New Hampshire',
+      labelX: 10.25,
+      labelY: 1.5,
       researchId: 'NEW_HAMPSHIRE_MANAGEMENT_LICENSE',
       cells: [
         ...makeRectCells(10, 1, 3, 4),
@@ -88,6 +92,8 @@ const CONFIG = {
     {
       id: 'MASSACHUSETTS',
       label: 'Massachusetts',
+      labelX: 1.25,
+      labelY: 16.5,
       researchId: 'MASSACHUSETTS_MANAGEMENT_LICENSE',
       cells: [
         ...makeRectCells(1, 16, 12, 7),
